@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NT Executive Command Center</title>
+    <title>NT AI Assistant</title>
     <style>
         * {
             margin: 0;
@@ -18,191 +18,69 @@
             overflow: hidden;
         }
 
-        .dashboard-container {
+        .chat-container {
             display: flex;
             flex-direction: column;
             height: 100vh;
-            max-width: 100%;
+            max-width: 800px;
             margin: 0 auto;
             background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
         }
 
-        .dashboard-header {
+        .chat-header {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
-            padding: 15px 20px;
+            padding: 20px;
+            text-align: center;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .dashboard-header h1 {
-            font-size: 22px;
-        }
-
-        .last-updated {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        .alert-banner {
-            background: #ff6b6b;
-            color: white;
-            padding: 8px 15px;
-            font-size: 13px;
-            font-weight: bold;
-            display: none;
-            animation: pulse 2s infinite;
-        }
-
-        .alert-banner.active {
-            display: block;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        /* Executive Insights Grid */
-        .insights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 10px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-bottom: 2px solid #ddd;
-        }
-
-        .insight-card {
-            background: white;
-            border-radius: 8px;
-            padding: 12px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            cursor: pointer;
-            border-left: 4px solid #1e3c72;
-        }
-
-        .insight-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-
-        .insight-card.critical {
-            border-left-color: #dc3545;
-            background: #fff5f5;
-        }
-
-        .insight-card.warning {
-            border-left-color: #ffc107;
-            background: #fffbf0;
-        }
-
-        .insight-card.positive {
-            border-left-color: #28a745;
-            background: #f0fff4;
-        }
-
-        .insight-icon {
+        .chat-header h1 {
             font-size: 24px;
             margin-bottom: 5px;
         }
 
+        .chat-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .insights-bar {
+            background: #f5f5f5;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid #ddd;
+            flex-wrap: wrap;
+        }
+
+        .insight-item {
+            text-align: center;
+            padding: 5px 10px;
+        }
+
         .insight-value {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             color: #1e3c72;
-            margin: 5px 0;
         }
 
         .insight-label {
-            font-size: 11px;
+            font-size: 12px;
             color: #666;
-            font-weight: 500;
-        }
-
-        .insight-trend {
-            font-size: 10px;
             margin-top: 5px;
-            font-weight: bold;
-        }
-
-        .trend-up {
-            color: #28a745;
-        }
-
-        .trend-down {
-            color: #dc3545;
-        }
-
-        /* Priority Actions Section */
-        .priority-section {
-            background: #fff;
-            border-bottom: 1px solid #ddd;
-            padding: 15px;
-        }
-
-        .priority-header {
-            font-size: 14px;
-            font-weight: bold;
-            color: #1e3c72;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .priority-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .priority-item {
-            background: #f8f9fa;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-left: 3px solid #ffc107;
-        }
-
-        .priority-item.urgent {
-            border-left-color: #dc3545;
-            background: #fff5f5;
-        }
-
-        .priority-checkbox {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-
-        /* Chat Area */
-        .chat-area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
         }
 
         .chat-messages {
             flex: 1;
             overflow-y: auto;
-            padding: 15px;
+            padding: 20px;
             background: #fafafa;
         }
 
         .message {
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             display: flex;
             animation: slideIn 0.3s ease;
         }
@@ -223,74 +101,85 @@
         }
 
         .message-content {
-            max-width: 75%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 14px;
-            line-height: 1.4;
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message.ai .message-content {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
         }
 
         .message.user .message-content {
-            background: #1e3c72;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
-            border-bottom-right-radius: 4px;
+            border-bottom-right-radius: 5px;
         }
 
-        .message.assistant .message-content {
+        .message-sender {
+            font-size: 11px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            opacity: 0.7;
+        }
+
+        .message.ai .message-sender {
+            color: #1e3c72;
+        }
+
+        .message.user .message-sender {
+            color: white;
+            text-align: right;
+        }
+
+        .chat-input-container {
+            padding: 20px;
             background: white;
-            color: #333;
-            border: 1px solid #ddd;
-            border-bottom-left-radius: 4px;
+            border-top: 1px solid #ddd;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
         }
 
-        /* Quick Actions - Enhanced */
         .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 8px;
-            padding: 10px;
-            background: #f5f5f5;
-            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
         }
 
         .quick-action-btn {
-            background: white;
-            border: 2px solid #1e3c72;
-            color: #1e3c72;
-            padding: 10px 14px;
-            border-radius: 8px;
+            padding: 8px 15px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 20px;
             cursor: pointer;
+            white-space: nowrap;
             font-size: 13px;
-            font-weight: 600;
-            transition: all 0.3s;
-            text-align: center;
+            transition: all 0.2s;
         }
 
         .quick-action-btn:hover {
             background: #1e3c72;
             color: white;
-            transform: scale(1.02);
-        }
-
-        /* Chat Input */
-        .chat-input-container {
-            border-top: 2px solid #ddd;
-            background: white;
+            border-color: #1e3c72;
         }
 
         .chat-input-wrapper {
             display: flex;
-            padding: 12px;
             gap: 10px;
         }
 
         #chatInput {
             flex: 1;
-            padding: 12px;
+            padding: 12px 15px;
             border: 2px solid #ddd;
-            border-radius: 8px;
+            border-radius: 25px;
             font-size: 14px;
             outline: none;
+            transition: border-color 0.2s;
         }
 
         #chatInput:focus {
@@ -298,161 +187,123 @@
         }
 
         #sendBtn {
-            padding: 12px 24px;
-            background: #1e3c72;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 25px;
             cursor: pointer;
             font-weight: bold;
-            transition: all 0.3s;
+            transition: transform 0.2s;
         }
 
         #sendBtn:hover {
-            background: #2a5298;
             transform: scale(1.05);
+        }
+
+        #sendBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .typing-indicator {
             display: none;
             padding: 10px;
-            font-size: 13px;
-            color: #666;
-            font-style: italic;
+            background: white;
+            border-radius: 15px;
+            width: 60px;
+            margin-bottom: 15px;
         }
 
         .typing-indicator.active {
             display: block;
         }
+
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            background: #1e3c72;
+            display: inline-block;
+            border-radius: 50%;
+            margin-right: 3px;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="dashboard-container">
-        <!-- Header -->
-        <div class="dashboard-header">
-            <div class="header-top">
-                <h1>🎯 Executive Command Center</h1>
-                <span class="last-updated" id="lastUpdated">Updated: Just now</span>
-            </div>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🤖 NT AI Assistant</h1>
+            <p>Your intelligent business companion inside Monday.com</p>
         </div>
 
-        <!-- Alert Banner -->
-        <div class="alert-banner" id="alertBanner">
-            🚨 URGENT: 2 deals at risk - FreshMart ($180K) & Acme Foods ($150K)
-        </div>
-
-        <!-- Executive Insights Grid -->
-        <div class="insights-grid">
-            <div class="insight-card positive" onclick="askAbout('pipeline')">
-                <div class="insight-icon">💰</div>
-                <div class="insight-value">$1.2M</div>
-                <div class="insight-label">Pipeline Value</div>
-                <div class="insight-trend trend-up">↑ 15% vs last month</div>
-            </div>
-
-            <div class="insight-card critical" onclick="askAbout('at-risk')">
-                <div class="insight-icon">⚠️</div>
-                <div class="insight-value">2</div>
-                <div class="insight-label">Deals At Risk</div>
-                <div class="insight-trend trend-down">$330K in jeopardy</div>
-            </div>
-
-            <div class="insight-card positive" onclick="askAbout('hot-leads')">
-                <div class="insight-icon">🔥</div>
-                <div class="insight-value">5</div>
+        <div class="insights-bar" id="insightsBar">
+            <div class="insight-item">
+                <div class="insight-value" id="hotLeadsCount">-</div>
                 <div class="insight-label">Hot Leads</div>
-                <div class="insight-trend trend-up">3 ready to close</div>
             </div>
-
-            <div class="insight-card warning" onclick="askAbout('churn-risk')">
-                <div class="insight-icon">🚨</div>
-                <div class="insight-value">1</div>
-                <div class="insight-label">Churn Risk</div>
-                <div class="insight-trend trend-down">85% probability</div>
+            <div class="insight-item">
+                <div class="insight-value" id="dealsAtRiskCount">-</div>
+                <div class="insight-label">Deals at Risk</div>
             </div>
-
-            <div class="insight-card" onclick="askAbout('commitments')">
-                <div class="insight-icon">📅</div>
-                <div class="insight-value">7</div>
-                <div class="insight-label">Commitments Due</div>
-                <div class="insight-trend">This week</div>
+            <div class="insight-item">
+                <div class="insight-value" id="churnRiskCount">-</div>
+                <div class="insight-label">Churn Risks</div>
             </div>
-
-            <div class="insight-card positive" onclick="askAbout('win-rate')">
-                <div class="insight-icon">🎯</div>
-                <div class="insight-value">68%</div>
-                <div class="insight-label">Win Rate</div>
-                <div class="insight-trend trend-up">↑ 5% vs Q3</div>
-            </div>
-
-            <div class="insight-card" onclick="askAbout('revenue')">
-                <div class="insight-icon">📊</div>
-                <div class="insight-value">$2.4M</div>
-                <div class="insight-label">Q4 Forecast</div>
-                <div class="insight-trend">On track (92%)</div>
-            </div>
-
-            <div class="insight-card warning" onclick="askAbout('velocity')">
-                <div class="insight-icon">⚡</div>
-                <div class="insight-value">23d</div>
-                <div class="insight-label">Avg Deal Cycle</div>
-                <div class="insight-trend trend-up">↑ 3 days</div>
+            <div class="insight-item">
+                <div class="insight-value" id="pipelineValue">-</div>
+                <div class="insight-label">Pipeline</div>
             </div>
         </div>
 
-        <!-- Priority Actions -->
-        <div class="priority-section">
-            <div class="priority-header">
-                🎯 Today's Top Priorities
-            </div>
-            <div class="priority-list">
-                <div class="priority-item urgent">
-                    <input type="checkbox" class="priority-checkbox">
-                    <span><strong>URGENT:</strong> Call FreshMart CEO - Churn risk at 85%</span>
-                </div>
-                <div class="priority-item urgent">
-                    <input type="checkbox" class="priority-checkbox">
-                    <span><strong>URGENT:</strong> Send certification docs to FreshMart by Oct 10</span>
-                </div>
-                <div class="priority-item">
-                    <input type="checkbox" class="priority-checkbox">
-                    <span>Follow up with NorthStar Foods ($5-15M opportunity)</span>
-                </div>
-                <div class="priority-item">
-                    <input type="checkbox" class="priority-checkbox">
-                    <span>Review Q4 revenue forecast with sales team</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Chat Area -->
-        <div class="chat-area">
-            <div class="chat-messages" id="chatMessages">
-                <div class="message assistant">
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+                <div>
+                    <div class="message-sender">NT AI Assistant</div>
                     <div class="message-content">
-                        👋 Good morning! I've analyzed your business and identified 2 urgent items requiring immediate attention. Click any metric above for details, or ask me anything about your business.
+                        Hi! I'm your AI assistant inside Monday.com. I can help you with:
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Finding hot leads and prospects</li>
+                            <li>Analyzing deal risks and opportunities</li>
+                            <li>Creating tasks and updating deals</li>
+                            <li>Answering questions about your pipeline</li>
+                        </ul>
+                        Try asking me something like "What leads are hot this week?" or "Show me deals at risk"
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="typing-indicator" id="typingIndicator">
-                AI is thinking...
+        <div class="chat-input-container">
+            <div class="quick-actions">
+                <button class="quick-action-btn" onclick="sendQuickAction('What are my top priorities today?')">🎯 Today's Priorities</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('Show me this week\'s commitments and deadlines')">📅 Commitments</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('What deals need my attention this week?')">💼 Deals to Review</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('Show me revenue forecast and pipeline health')">📊 Revenue Status</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('What customers are at risk of churning?')">🚨 Churn Risks</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('Summarize last week\'s wins and progress')">🏆 Weekly Summary</button>
             </div>
 
-            <div class="chat-input-container">
-                <div class="quick-actions">
-                    <button class="quick-action-btn" onclick="sendQuickAction('Drill into at-risk deals - what are the specific issues?')">🔍 At-Risk Deep Dive</button>
-                    <button class="quick-action-btn" onclick="sendQuickAction('Show me action plan for FreshMart churn risk')">📋 Churn Action Plan</button>
-                    <button class="quick-action-btn" onclick="sendQuickAction('What are the 3 hottest leads this week?')">🔥 Hot Lead Breakdown</button>
-                    <button class="quick-action-btn" onclick="sendQuickAction('Show me all commitments due this week')">📅 Week Commitments</button>
-                    <button class="quick-action-btn" onclick="sendQuickAction('Create task: Follow up with NorthStar Foods')">✅ Create Follow-up</button>
-                    <button class="quick-action-btn" onclick="sendQuickAction('Compare this month vs last month performance')">📊 Monthly Compare</button>
-                </div>
-
-                <div class="chat-input-wrapper">
-                    <input type="text" id="chatInput" placeholder="Ask me anything about your business..." onkeypress="handleKeyPress(event)">
-                    <button id="sendBtn" onclick="sendMessage()">Send</button>
-                </div>
+            <div class="chat-input-wrapper">
+                <input type="text" id="chatInput" placeholder="Ask me anything about your business..." onkeypress="handleKeyPress(event)">
+                <button id="sendBtn" onclick="sendMessage()">Send</button>
             </div>
         </div>
     </div>
@@ -460,30 +311,23 @@
     <script>
         const API_URL = 'https://nt-ai-chat-widget-17aa623a64e1.herokuapp.com';
 
-        // Show alert banner
-        document.getElementById('alertBanner').classList.add('active');
+        // Load insights on page load
+        window.onload = function() {
+            loadInsights();
+        };
 
-        // Update timestamp
-        function updateTimestamp() {
-            const now = new Date();
-            document.getElementById('lastUpdated').textContent =
-                `Updated: ${now.toLocaleTimeString()}`;
-        }
-        setInterval(updateTimestamp, 60000); // Update every minute
+        async function loadInsights() {
+            try {
+                const response = await fetch(`${API_URL}/api/insights`);
+                const insights = await response.json();
 
-        function askAbout(topic) {
-            const questions = {
-                'pipeline': 'Show me detailed pipeline breakdown by stage',
-                'at-risk': 'What deals are at risk and why?',
-                'hot-leads': 'Tell me about our hottest leads this week',
-                'churn-risk': 'Show me churn risk details and action plan',
-                'commitments': 'What commitments are due this week?',
-                'win-rate': 'Analyze our win rate trends',
-                'revenue': 'Show Q4 revenue forecast details',
-                'velocity': 'Why is deal cycle time increasing?'
-            };
-
-            sendQuickAction(questions[topic]);
+                document.getElementById('hotLeadsCount').textContent = insights.hot_leads.count;
+                document.getElementById('dealsAtRiskCount').textContent = insights.deals_at_risk.count;
+                document.getElementById('churnRiskCount').textContent = insights.churn_risks.count;
+                document.getElementById('pipelineValue').textContent = insights.pipeline_value;
+            } catch (error) {
+                console.error('Failed to load insights:', error);
+            }
         }
 
         function handleKeyPress(event) {
@@ -492,8 +336,8 @@
             }
         }
 
-        function sendQuickAction(text) {
-            document.getElementById('chatInput').value = text;
+        function sendQuickAction(message) {
+            document.getElementById('chatInput').value = message;
             sendMessage();
         }
 
@@ -503,67 +347,113 @@
 
             if (!message) return;
 
-            // Add user message
+            // Add user message to chat
             addMessage(message, 'user');
+
+            // Clear input
             input.value = '';
 
             // Show typing indicator
-            document.getElementById('typingIndicator').classList.add('active');
+            showTypingIndicator();
 
+            // Send to API
             try {
                 const response = await fetch(`${API_URL}/api/chat`, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
+                        'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
                         message: message,
-                        context: {}
+                        context: {
+                            board_id: '18123633691', // Demo board
+                            timestamp: new Date().toISOString()
+                        }
                     })
                 });
 
                 const data = await response.json();
 
                 // Hide typing indicator
-                document.getElementById('typingIndicator').classList.remove('active');
+                hideTypingIndicator();
 
                 // Add AI response
-                addMessage(data.response_text || 'I apologize, I encountered an issue processing your request.', 'assistant');
+                addMessage(data.response_text || 'Sorry, I encountered an error.', 'ai');
+
+                // If action required, execute it
+                if (data.action_required) {
+                    executeAction(data.action_type, data.action_params);
+                }
 
             } catch (error) {
-                document.getElementById('typingIndicator').classList.remove('active');
-                addMessage('Sorry, I\'m having trouble connecting. Please try again.', 'assistant');
-                console.error('Error:', error);
+                hideTypingIndicator();
+                addMessage('Sorry, I\'m having trouble connecting. Please try again.', 'ai');
+                console.error('Chat error:', error);
             }
         }
 
         function addMessage(text, sender) {
-            const messagesDiv = document.getElementById('chatMessages');
+            const messagesContainer = document.getElementById('chatMessages');
+
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${sender}`;
 
-            const contentDiv = document.createElement('div');
-            contentDiv.className = 'message-content';
-            contentDiv.textContent = text;
+            const senderLabel = sender === 'ai' ? 'NT AI Assistant' : 'You';
 
-            messageDiv.appendChild(contentDiv);
-            messagesDiv.appendChild(messageDiv);
+            messageDiv.innerHTML = `
+                <div>
+                    <div class="message-sender">${senderLabel}</div>
+                    <div class="message-content">${text}</div>
+                </div>
+            `;
 
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            messagesContainer.appendChild(messageDiv);
+
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
         }
 
-        // Load insights on page load
-        window.addEventListener('load', async () => {
-            try {
-                const response = await fetch(`${API_URL}/api/insights`);
-                const insights = await response.json();
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
 
-                // Update insight cards with real data
-                console.log('Insights loaded:', insights);
-            } catch (error) {
-                console.error('Error loading insights:', error);
+            const indicator = document.createElement('div');
+            indicator.className = 'typing-indicator active';
+            indicator.id = 'typingIndicator';
+            indicator.innerHTML = '<span></span><span></span><span></span>';
+
+            messagesContainer.appendChild(indicator);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
             }
-        });
+        }
+
+        async function executeAction(actionType, params) {
+            try {
+                const response = await fetch(`${API_URL}/api/action`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action_type: actionType,
+                        params: params
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    addMessage(`✅ ${result.message}`, 'ai');
+                }
+            } catch (error) {
+                console.error('Action execution error:', error);
+            }
+        }
     </script>
 </body>
 </html>
