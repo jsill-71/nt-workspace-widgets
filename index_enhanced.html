@@ -444,6 +444,170 @@
             color: #666;
             font-size: 11px;
         }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: #1e3c72;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a5298;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            font-size: 11px;
+            padding: 6px 12px;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e3c72;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 10001;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .toast.success {
+            background: #28a745;
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .action-btn {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #2a5298;
+        }
     </style>
 </head>
 <body>
@@ -562,36 +726,37 @@
 
             <!-- Tasks Tab -->
             <div id="tasks" class="tab-content">
+                <button class="action-btn" onclick="openCreateTaskModal()">+ Create New Task</button>
                 <div class="task-filters">
                     <button class="filter-btn active">All Tasks</button>
                     <button class="filter-btn">Urgent</button>
                     <button class="filter-btn">Today</button>
                     <button class="filter-btn">This Week</button>
                 </div>
-                <div class="task-list">
-                    <div class="task-item urgent">
-                        <input type="checkbox" class="task-checkbox">
+                <div class="task-list" id="taskList">
+                    <div class="task-item urgent" data-task-id="task-1">
+                        <input type="checkbox" class="task-checkbox" onchange="completeTask('task-1')">
                         <div class="task-content">
                             <div class="task-title">URGENT: Call FreshMart CEO - Churn risk at 85%</div>
                             <div class="task-meta">Due: Today | Priority: Critical | $180K at risk</div>
                         </div>
                     </div>
-                    <div class="task-item urgent">
-                        <input type="checkbox" class="task-checkbox">
+                    <div class="task-item urgent" data-task-id="task-2">
+                        <input type="checkbox" class="task-checkbox" onchange="completeTask('task-2')">
                         <div class="task-content">
                             <div class="task-title">Send certification docs to FreshMart</div>
                             <div class="task-meta">Due: Oct 10 | Priority: High | Commitment promised</div>
                         </div>
                     </div>
-                    <div class="task-item">
-                        <input type="checkbox" class="task-checkbox">
+                    <div class="task-item" data-task-id="task-3">
+                        <input type="checkbox" class="task-checkbox" onchange="completeTask('task-3')">
                         <div class="task-content">
                             <div class="task-title">Follow up with NorthStar Foods</div>
                             <div class="task-meta">Due: Oct 11 | Priority: Medium | $5-15M opportunity</div>
                         </div>
                     </div>
-                    <div class="task-item">
-                        <input type="checkbox" class="task-checkbox">
+                    <div class="task-item" data-task-id="task-4">
+                        <input type="checkbox" class="task-checkbox" onchange="completeTask('task-4')">
                         <div class="task-content">
                             <div class="task-title">Review Q4 revenue forecast with sales team</div>
                             <div class="task-meta">Due: Oct 12 | Priority: Medium</div>
@@ -602,6 +767,7 @@
 
             <!-- Emails Tab -->
             <div id="emails" class="tab-content">
+                <button class="action-btn" onclick="openComposeEmailModal()">+ Compose Email</button>
                 <div class="email-list">
                     <div class="email-item unread">
                         <div class="email-sender">John Smith - FreshMart</div>
@@ -687,6 +853,65 @@
                     <div style="margin-bottom: 8px;">9:15 AM - Task created: Call NorthStar</div>
                     <div style="margin-bottom: 8px;">Yesterday - Deal risk alert: Acme Foods</div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div id="createTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Create New Task</div>
+            <div class="form-group">
+                <label class="form-label">Task Name *</label>
+                <input type="text" id="taskName" class="form-input" placeholder="Enter task name...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Priority</label>
+                <select id="taskPriority" class="form-input">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Due Date</label>
+                <input type="date" id="taskDueDate" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Notes</label>
+                <textarea id="taskNotes" class="form-textarea" placeholder="Additional details..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('createTaskModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="createTask()">Create Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compose Email Modal -->
+    <div id="composeEmailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Compose Email</div>
+            <div class="form-group">
+                <label class="form-label">To *</label>
+                <input type="email" id="emailTo" class="form-input" placeholder="recipient@example.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Subject *</label>
+                <input type="text" id="emailSubject" class="form-input" placeholder="Email subject...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Body</label>
+                <textarea id="emailBody" class="form-textarea" placeholder="Email content..." style="min-height: 150px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <button class="btn btn-secondary" onclick="generateEmailDraft()">✨ AI Generate Draft</button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('composeEmailModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="sendEmail(false)">Save Draft</button>
+                <button class="btn btn-primary" onclick="sendEmail(true)">Send Now</button>
             </div>
         </div>
     </div>
@@ -795,6 +1020,230 @@
                 console.error('Error loading insights:', error);
             }
         });
+
+        // Modal Management
+        function openCreateTaskModal() {
+            document.getElementById('createTaskModal').classList.add('active');
+        }
+
+        function openComposeEmailModal() {
+            document.getElementById('composeEmailModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Task Management
+        async function createTask() {
+            const taskName = document.getElementById('taskName').value.trim();
+            const priority = document.getElementById('taskPriority').value;
+            const dueDate = document.getElementById('taskDueDate').value;
+            const notes = document.getElementById('taskNotes').value.trim();
+
+            if (!taskName) {
+                showToast('Please enter a task name', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/tasks/create`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: taskName,
+                        board_id: '18146094214',
+                        group_id: 'topics',
+                        columns: {
+                            status: { label: 'Working on it' },
+                            priority: { label: priority },
+                            date: dueDate || undefined
+                        }
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast('Task created successfully!', 'success');
+                    closeModal('createTaskModal');
+
+                    // Clear form
+                    document.getElementById('taskName').value = '';
+                    document.getElementById('taskNotes').value = '';
+                    document.getElementById('taskDueDate').value = '';
+
+                    // Add task to UI
+                    addTaskToUI(data.task);
+                } else {
+                    showToast('Failed to create task', 'error');
+                }
+
+            } catch (error) {
+                showToast('Error creating task', 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        function addTaskToUI(task) {
+            const taskList = document.getElementById('taskList');
+            const taskItem = document.createElement('div');
+            taskItem.className = 'task-item';
+            taskItem.dataset.taskId = task.id;
+            taskItem.innerHTML = `
+                <input type="checkbox" class="task-checkbox" onchange="completeTask('${task.id}')">
+                <div class="task-content">
+                    <div class="task-title">${task.name}</div>
+                    <div class="task-meta">Created: Now</div>
+                </div>
+            `;
+            taskList.insertBefore(taskItem, taskList.firstChild);
+        }
+
+        async function completeTask(taskId) {
+            const taskItem = document.querySelector(`[data-task-id="${taskId}"]`);
+
+            // Optimistic UI update
+            taskItem.style.opacity = '0.5';
+            taskItem.style.textDecoration = 'line-through';
+
+            try {
+                const response = await fetch(`${API_URL}/api/tasks/${taskId}/complete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        board_id: '18146094214',
+                        notes: 'Completed via NT Unified Workspace'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast('Task completed!', 'success');
+
+                    // Remove task after animation
+                    setTimeout(() => {
+                        taskItem.remove();
+                    }, 500);
+                } else {
+                    // Rollback on error
+                    taskItem.style.opacity = '1';
+                    taskItem.style.textDecoration = 'none';
+                    taskItem.querySelector('.task-checkbox').checked = false;
+                    showToast('Failed to complete task', 'error');
+                }
+
+            } catch (error) {
+                // Rollback on error
+                taskItem.style.opacity = '1';
+                taskItem.style.textDecoration = 'none';
+                taskItem.querySelector('.task-checkbox').checked = false;
+                showToast('Error completing task', 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        // Email Management
+        async function generateEmailDraft() {
+            const recipient = document.getElementById('emailTo').value.trim();
+            const context = document.getElementById('emailSubject').value.trim();
+
+            if (!recipient || !context) {
+                showToast('Please enter recipient and subject first', 'error');
+                return;
+            }
+
+            showToast('Generating draft with AI...', 'success');
+
+            try {
+                const response = await fetch(`${API_URL}/api/emails/generate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        recipient: recipient,
+                        context: context,
+                        tone: 'professional'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.email) {
+                    document.getElementById('emailSubject').value = data.email.subject;
+                    document.getElementById('emailBody').value = data.email.body;
+                    showToast('Draft generated successfully!', 'success');
+                } else {
+                    showToast('Failed to generate draft', 'error');
+                }
+
+            } catch (error) {
+                showToast('Error generating draft', 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        async function sendEmail(sendNow) {
+            const to = document.getElementById('emailTo').value.trim();
+            const subject = document.getElementById('emailSubject').value.trim();
+            const body = document.getElementById('emailBody').value.trim();
+
+            if (!to || !subject) {
+                showToast('Please enter recipient and subject', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/emails/compose`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        to: to,
+                        subject: subject,
+                        body: body,
+                        send_now: sendNow
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast(data.message, 'success');
+                    closeModal('composeEmailModal');
+
+                    // Clear form
+                    document.getElementById('emailTo').value = '';
+                    document.getElementById('emailSubject').value = '';
+                    document.getElementById('emailBody').value = '';
+                } else {
+                    showToast('Failed to send email', 'error');
+                }
+
+            } catch (error) {
+                showToast('Error sending email', 'error');
+                console.error('Error:', error);
+            }
+        }
     </script>
 </body>
 </html>
