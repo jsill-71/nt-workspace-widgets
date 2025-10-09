@@ -293,10 +293,12 @@
 
         <div class="chat-input-container">
             <div class="quick-actions">
-                <button class="quick-action-btn" onclick="sendQuickAction('What leads are hot this week?')">🔥 Hot Leads</button>
-                <button class="quick-action-btn" onclick="sendQuickAction('Show me deals at risk')">⚠️ At-Risk Deals</button>
                 <button class="quick-action-btn" onclick="sendQuickAction('What are my top priorities today?')">🎯 Today's Priorities</button>
-                <button class="quick-action-btn" onclick="sendQuickAction('Show pipeline health')">📊 Pipeline Health</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('Show me this week\'s commitments and deadlines')">📅 Commitments</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('What deals need my attention this week?')">💼 Deals to Review</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('Show me revenue forecast and pipeline health')">📊 Revenue Status</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('What customers are at risk of churning?')">🚨 Churn Risks</button>
+                <button class="quick-action-btn" onclick="sendQuickAction('Summarize last week\'s wins and progress')">🏆 Weekly Summary</button>
             </div>
 
             <div class="chat-input-wrapper">
@@ -307,7 +309,7 @@
     </div>
 
     <script>
-        const API_URL = 'https://nt-ai-chat-widget.herokuapp.com';
+        const API_URL = 'http://localhost:5001';
 
         // Load insights on page load
         window.onload = function() {
