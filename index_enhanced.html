@@ -697,6 +697,7 @@
                 <button class="tab-btn" onclick="switchTab('tasks')">Tasks (7)</button>
                 <button class="tab-btn" onclick="switchTab('emails')">Emails (12)</button>
                 <button class="tab-btn" onclick="switchTab('deals')">Deals</button>
+                <button class="tab-btn" onclick="switchTab('skills')">Skills Builder</button>
             </div>
 
             <!-- Chat Tab -->
@@ -809,6 +810,37 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Skills Builder Tab -->
+            <div id="skills" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3 style="font-size: 16px; font-weight: 600; color: #333;">AI Skills</h3>
+                    <a href="skills_builder.html" target="_blank" style="padding: 8px 16px; background: #2a5298; color: white; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600;">Open Full Builder</a>
+                </div>
+                <div class="task-list">
+                    <div class="task-item success" style="cursor: pointer;" onclick="window.open('skills_builder.html', '_blank')">
+                        <div class="task-content">
+                            <div class="task-title">Deal Risk Analyzer</div>
+                            <div class="task-meta">Status: Active | 142 invocations | 98% success rate</div>
+                        </div>
+                    </div>
+                    <div class="task-item success" style="cursor: pointer;" onclick="window.open('skills_builder.html', '_blank')">
+                        <div class="task-content">
+                            <div class="task-title">Smart Email Drafter</div>
+                            <div class="task-meta">Status: Active | 89 invocations | 95% success rate</div>
+                        </div>
+                    </div>
+                    <div class="task-item" style="cursor: pointer;" onclick="window.open('skills_builder.html', '_blank')">
+                        <div class="task-content">
+                            <div class="task-title">Pipeline Forecaster</div>
+                            <div class="task-meta">Status: Draft | Not yet deployed</div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 16px; font-size: 12px; color: #888; line-height: 1.5;">
+                    Skills define how your AI assistant interacts with tools and APIs. Use the full Skills Builder to create, configure, and test new skills with Claude-compatible tool schemas.
+                </p>
             </div>
         </div>
 
